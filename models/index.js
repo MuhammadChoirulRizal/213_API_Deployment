@@ -15,7 +15,8 @@ if (config.use_env_variable) {
   const url = new URL(connectionString);
   url.searchParams.delete('sslmode');
   const modifiedConnectionString = url.toString();
-  sequelize = new Sequelize(modifiedConnectionString, {
+  sequelize = new Sequelize(url.toString(), {
+    ...config,
     dialect: 'postgres',
     dialectModule: pg,
     dialectOptions: {
